@@ -1,17 +1,12 @@
 const express = require('express');
 const path = require('path');
+const expensesRouter = require('./expenses');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Seeded products
-type Product = {
-  id: number;
-  name: string;
-  price: number;
-  description: string;
-  image: string;
-};
+app.use(express.json());
 
+// Seeded products
 const products = [
   {
     id: 1,
@@ -49,6 +44,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/api/products', (req, res) => {
   res.json(products);
 });
+
+// Expense approval API routes
+app.use('/expenses', expensesRouter);
 
 // UI route
 app.get('/', (req, res) => {
@@ -111,22 +109,22 @@ app.get('/', (req, res) => {
         }
         products.forEach(product => {
           const card = document.createElement('div');
-          card.className = `bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition p-5 flex flex-col`;
-          card.innerHTML = `
+          card.className = \`bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition p-5 flex flex-col\`;
+          card.innerHTML = \`
             <div class="aspect-w-3 aspect-h-2 mb-4 rounded-xl overflow-hidden bg-slate-100">
-              <img src="${product.image}"
-                alt="${product.name}"
+              <img src="\${product.image}"
+                alt="\${product.name}"
                 class="w-full h-48 object-cover rounded-xl"
                 onerror="this.src='https://picsum.photos/seed/default/600/400';" />
             </div>
             <div class="flex-1">
-              <h2 class="text-xl font-semibold mb-1">${product.name}</h2>
+              <h2 class="text-xl font-semibold mb-1">\${product.name}</h2>
               <div class="mb-2">
-                <span class="inline-block bg-accent text-white text-xs font-semibold px-2 py-0.5 rounded">${product.price.toLocaleString('en-US',{style:'currency',currency:'USD'})}</span>
+                <span class="inline-block bg-accent text-white text-xs font-semibold px-2 py-0.5 rounded">\${product.price.toLocaleString('en-US',{style:'currency',currency:'USD'})}</span>
               </div>
-              <div class="text-slate-500 text-sm mb-2">${product.description}</div>
+              <div class="text-slate-500 text-sm mb-2">\${product.description}</div>
             </div>
-          `;
+          \`;
           container.appendChild(card);
         });
       } catch(e) {
