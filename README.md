@@ -19,11 +19,17 @@ API directly.
 | Method | Endpoint              | Description                          |
 | ------ | --------------------- | ------------------------------------- |
 | GET    | `/`                   | Static product catalog frontend       |
+| GET    | `/product.html?id=:id`| Product details page for a single product |
 | GET    | `/api/products`       | List all products                     |
 | GET    | `/api/products/:id`   | Get a single product by id            |
 | GET    | `/api/health`         | Health check                          |
 
-Edge cases: an unknown product id returns `404`, and a non-numeric id returns `400`.
+Each product card on the catalog page links to `/product.html?id=<id>`, which fetches
+and renders that product's full details (image, name, description, price).
+
+Edge cases: an unknown product id returns `404` from the API, and the details page shows
+a "Product not found." message; a missing/non-numeric id also shows "Product not found.";
+a non-numeric id sent to the API returns `400`.
 
 ## Expense Approval API
 
