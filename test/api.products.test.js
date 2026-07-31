@@ -57,5 +57,23 @@ describe('Product Catalog API', () => {
       expect(response.status).toBe(200);
       expect(response.text).toContain('Product Catalog');
     });
+
+    it('links each product card to its details page', async () => {
+      const response = await request(app).get('/app.js');
+      expect(response.status).toBe(200);
+      expect(response.text).toContain('/product.html?id=');
+    });
+
+    it('serves the product details page', async () => {
+      const response = await request(app).get('/product.html');
+      expect(response.status).toBe(200);
+      expect(response.text).toContain('product-detail');
+    });
+
+    it('serves the product details script', async () => {
+      const response = await request(app).get('/product-detail.js');
+      expect(response.status).toBe(200);
+      expect(response.text).toContain('product-detail');
+    });
   });
 });

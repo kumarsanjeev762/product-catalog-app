@@ -19,14 +19,16 @@
     grid.innerHTML = products
       .map(
         (p) => `
-        <article class="product-card">
-          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
-          <div class="product-card-body">
-            <h2>${escapeHtml(p.name)}</h2>
-            <p>${escapeHtml(p.description)}</p>
-            <span class="product-price">$${Number(p.price).toFixed(2)}</span>
-          </div>
-        </article>`
+        <a class="product-card-link" href="/product.html?id=${encodeURIComponent(p.id)}">
+          <article class="product-card">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <div class="product-card-body">
+              <h2>${escapeHtml(p.name)}</h2>
+              <p>${escapeHtml(p.description)}</p>
+              <span class="product-price">$${Number(p.price).toFixed(2)}</span>
+            </div>
+          </article>
+        </a>`
       )
       .join('');
   }
